@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Biodata</title>
+    <style>   
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f9fc;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 0;
+  }
+
+  .form-wrapper {
+    background: linear-gradient(to bottom right, #eaf6ff, #f3fdf5);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 650px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #0a3d5c;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+  }
+
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    color: #0a3d5c;
+  }
+
+  input,
+  select {
+    width: 95%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    transition: border 0.3s, box-shadow 0.3s;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: #1e88e5;
+    box-shadow: 0 0 4px rgba(30, 136, 229, 0.4);
+  }
+
+  .row {
+    display: flex;
+    gap: 40px;
+  }
+
+  .col {
+    flex: 1;
+  }
+
+  #birthdate {
+    padding-right: 1px;
+  }
+
+  input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
+  }
+
+  .radio-group {
+    margin-bottom: 16px;
+  }
+
+  .error {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 12px;
+  }
+
+  button {
+    background-color: #1153d8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    float: right;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  button:hover {
+    background-color: #0d3da1;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .row {
+      flex-direction: column;
+    }
+    .form-wrapper {
+      width: 90%;
+      padding: 20px;
+    }
+  }
+</style>
+
+    </style>
+  </head>
+  <body>
+    <!--<form action="simpan.php" method="post" onsubmit="return validateForm()">
+      <h2>Form Pendaftaran Mahasiswa Baru</h2>
+
+      <label for="name">Nama Lengkap:</label>
+      <input type="text" id="name" name="name" />
+      <div class="error" id="errorNama"></div>
+
+      <div class="row">
+        <div class="col">
+          <label for="place">Tempat Lahir:</label>
+          <input type="text" id="place" name="place" />
+          <div class="error" id="errorTempat"></div>
+        </div>
+        <div class="col">
+          <label for="birthdate">Tanggal Lahir:</label>
+          <input type="date" id="birthdate" name="birthdate" />
+          <div class="error" id="errorTanggal"></div>
+        </div>
+      </div>
+
+      <label>Jenis Kelamin:</label>
+      <input type="radio" name="jk" value="Laki-laki" /> Laki-laki
+      <input type="radio" name="jk" value="Perempuan" /> Perempuan
+      <div class="error" id="errorJenis"></div>
+
+      <label for="agama">Agama:</label>
+      <select id="agama" name="agama">
+        <option value="">-- Pilih Agama --</option>
+        <option value="Islam">Islam</option>
+        <option value="Kristen">Kristen</option>
+        <option value="Protestan">Protestan</option>
+        <option value="Budha">Budha</option>
+        <option value="Konghucu">Konghucu</option>
+      </select>
+      <div class="error" id="errorAgama"></div>
+
+      <label>Kewarganegaraan:</label>
+      <input type="radio" name="cityzen" value="WNI" /> WNI
+      <input type="radio" name="cityzen" value="WNA" /> WNA
+      <div class="error" id="errorWarga"></div>
+
+      <label for="addres">Alamat Lengkap:</label>
+      <input type="text" id="addres" name="addres" />
+      <div class="error" id="errorAlamat"></div>
+
+      <label for="city">Kota:</label>
+      <input type="text" id="city" name="city" />
+      <div class="error" id="errorKota"></div>
+
+      <label for="provinsi">Provinsi:</label>
+      <select id="provinsi" name="provinsi">
+        <option value="">-- Pilih Provinsi --</option>
+        <option value="Aceh">Aceh</option>
+        <option value="Sumatera Utara">Sumatera Utara</option>
+        <option value="Sumatera Barat">Sumatera Barat</option>
+        <option value="Riau">Riau</option>
+        <option value="DKI Jakarta">DKI Jakarta</option>
+        <option value="Jawa Barat">Jawa Barat</option>
+        <option value="Jawa Tengah">Jawa Tengah</option>
+        <option value="DI Yogyakarta">DI Yogyakarta</option>
+        <option value="Jawa Timur">Jawa Timur</option>-->
+        <!-- Tambahkan provinsi lain jika perlu -->
+      <!--</select>
+      <div class="error" id="errorProvinsi"></div>
+
+      <label for="nik">NIK:</label>
+      <input
+        type="text"
+        id="nik"
+        name="nik"
+        maxlength="16"
+        pattern="[0-9]{16}"
+      />
+      <div class="error" id="errorNIK"></div>
+
+      <label for="telp">No Telepon:</label>
+      <input
+        type="tel"
+        id="telp"
+        name="telp"
+        maxlength="13"
+        placeholder="08xxxxxxxxx"
+      />
+      <div class="error" id="errorTelp"></div>
+
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="contoh@gmail.com"
+      />
+      <div class="error" id="errorEmail"></div> -->
+
+
+       <div class="form-wrapper">
+    <form action="simpan.php" method="post" onsubmit="return validateForm()">
+      <h2>Form Pendaftaran Mahasiswa Baru</h2>
+
+      <label for="name">Nama Lengkap:</label>
+      <input type="text" id="name" name="name" />
+      <div class="error" id="errorNama"></div>
+
+      <div class="row">
+        <div class="col">
+          <label for="place">Tempat Lahir:</label>
+          <input type="text" id="place" name="place" />
+          <div class="error" id="errorTempat"></div>
+        </div>
+        <div class="col">
+          <label for="birthdate">Tanggal Lahir:</label>
+          <input type="date" id="birthdate" name="birthdate" />
+          <div class="error" id="errorTanggal"></div>
+        </div>
+      </div>
+
+      <div class="radio-group">
+        <label>Jenis Kelamin:</label>
+        <input type="radio" name="jk" value="Laki-laki" /> Laki-laki
+        <input type="radio" name="jk" value="Perempuan" /> Perempuan
+        <div class="error" id="errorJenis"></div>
+      </div>
+
+      <label for="agama">Agama:</label>
+      <select id="agama" name="agama">
+        <option value="">-- Pilih Agama --</option>
+        <option value="Islam">Islam</option>
+        <option value="Kristen">Kristen</option>
+        <option value="Protestan">Protestan</option>
+        <option value="Budha">Budha</option>
+        <option value="Konghucu">Konghucu</option>
+      </select>
+      <div class="error" id="errorAgama"></div>
+
+      <label>Kewarganegaraan:</label>
+      <input type="radio" name="cityzen" value="WNI" /> WNI
+      <input type="radio" name="cityzen" value="WNA" /> WNA
+      <div class="error" id="errorWarga"></div>
+
+      <label for="addres">Alamat Lengkap:</label>
+      <input type="text" id="addres" name="addres" />
+      <div class="error" id="errorAlamat"></div>
+
+      <label for="city">Kota:</label>
+      <input type="text" id="city" name="city" />
+      <div class="error" id="errorKota"></div>
+
+      <label for="provinsi">Provinsi:</label>
+      <select id="provinsi" name="provinsi">
+        <option value="">-- Pilih Provinsi --</option>
+        <option value="Aceh">Aceh</option>
+        <option value="Sumatera Utara">Sumatera Utara</option>
+        <option value="Sumatera Barat">Sumatera Barat</option>
+        <option value="Riau">Riau</option>
+        <option value="DKI Jakarta">DKI Jakarta</option>
+        <option value="Jawa Barat">Jawa Barat</option>
+        <option value="Jawa Tengah">Jawa Tengah</option>
+        <option value="DI Yogyakarta">DI Yogyakarta</option>
+        <option value="Jawa Timur">Jawa Timur</option>
+        <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                   <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                   <option value="Kalimantan Barat">Kalimantan Barat</option>
+                   <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                   <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                   <option value="Kalimantan Timur">Kalimantan Timur</option>
+                   <option value="Kalimantan Utara">Kalimantan Utara</option>
+                   <option value="Sulawesi Utara">Sulawesi Utara</option>
+                   <option value="Gorontalo">Gorontalo</option>
+                   <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                   <option value="Sulawesi Barat">Sulawesi Barat</option>
+                   <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                   <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+                   <option value="Maluku">Maluku</option>
+                   <option value="Maluku Utara">Maluku Utara</option>
+                   <option value="Papua">Papua</option>
+                   <option value="Papua Barat">Papua Barat</option>
+                   <option value="Papua Barat Daya">Papua Barat Daya</option>
+                   <option value="Papua Tengah">Papua Tengah</option>
+                   <option value="Papua Pegunungan">Papua Pegunungan</option>
+                   <option value="Papua Selatan">Papua Selatan</option>
+      </select>
+      <div class="error" id="errorProvinsi"></div>
+
+      <label for="nik">NIK:</label>
+      <input type="text" id="nik" name="nik" maxlength="16" />
+      <div class="error" id="errorNIK"></div>
+
+      <label for="telp">No Telepon:</label>
+      <input type="tel" id="telp" name="telp" placeholder="08xxxxxxxxx" />
+      <div class="error" id="errorTelp"></div>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="contoh@gmail.com" />
+      <div class="error" id="errorEmail"></div>
+
+      <input type="hidden" name="form_type" value="data_diri" />
+    </form>
+  </div>
+
+      <!-- Hidden input untuk form_type -->
+
+      <input type="hidden" name="form_type" value="data_diri" />
+    <!--</form>-->
+
+    <script>
+      function validateForm() {
+        const name = document.getElementById("name").value.trim();
+        const birthdate = document.getElementById("birthdate").value;
+        const jk = document.querySelector('input[name="jk"]:checked');
+        const agama = document.getElementById("agama").value;
+        const cityzen = document.querySelector('input[name="cityzen"]:checked');
+        const addres = document.getElementById("addres").value.trim();
+        const city = document.getElementById("city").value.trim();
+        const provinsi = document.getElementById("provinsi").value;
+        const nik = document.getElementById("nik").value.trim();
+        const telp = document.getElementById("telp").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const place = document.getElementById("place").value.trim();
+
+        let valid = true;
+
+        // Reset error messages
+        document.getElementById("errorNama").innerText = "";
+        document.getElementById("errorTanggal").innerText = "";
+        document.getElementById("errorAgama").innerText = "";
+        document.getElementById("errorWarga").innerText = "";
+        document.getElementById("errorKota").innerText = "";
+        document.getElementById("errorProvinsi").innerText = "";
+        document.getElementById("errorNIK").innerText = "";
+        document.getElementById("errorTelp").innerText = "";
+        document.getElementById("errorEmail").innerText = "";
+        document.getElementById("errorAlamat").innerText = "";
+        document.getElementById("errorJenis").innerText = "";
+        document.getElementById("errorTempat").innerText = "";
+
+        // Validasi Nama
+        if (name === "") {
+          document.getElementById("errorNama").innerText = "Nama wajib diisi.";
+          valid = false;
+        } else if (!/^[a-zA-Z\s]+$/.test(name)) {
+          document.getElementById("errorNama").innerText =
+            "Nama hanya boleh huruf.";
+          valid = false;
+        }
+
+        // Validasi Tempat Lahir
+        if (place === "") {
+          document.getElementById("errorTempat").innerText =
+            "Tempat Lahir wajib diisi.";
+          valid = false;
+        } else if (!/^[a-zA-Z\s]+$/.test(place)) {
+          document.getElementById("errorTempat").innerText =
+            "Tempat Lahir hanya boleh huruf.";
+          valid = false;
+        }
+
+        // Validasi Tanggal Lahir
+        if (birthdate === "") {
+          document.getElementById("errorTanggal").innerText =
+            "Tanggal Lahir wajib diisi.";
+          valid = false;
+        }
+
+        // Validasi Jenis Kelamin
+        if (!jk) {
+          document.getElementById("errorJenis").innerText =
+            "Jenis Kelamin wajib dipilih.";
+          valid = false;
+        }
+
+        // Validasi Agama
+        if (agama === "") {
+          document.getElementById("errorAgama").innerText =
+            "Agama wajib dipilih.";
+          valid = false;
+        }
+
+        // Validasi Kewarganegaraan
+        if (!cityzen) {
+          document.getElementById("errorWarga").innerText =
+            "Kewarganegaraan wajib dipilih.";
+          valid = false;
+        }
+
+        // Validasi Alamat
+        if (addres === "") {
+          document.getElementById("errorAlamat").innerText =
+            "Alamat wajib diisi.";
+          valid = false;
+        }
+
+        // Validasi Kota
+        if (city === "") {
+          document.getElementById("errorKota").innerText = "Kota wajib diisi.";
+          valid = false;
+        }
+
+        // Validasi Provinsi
+        if (provinsi === "") {
+          document.getElementById("errorProvinsi").innerText =
+            "Provinsi wajib dipilih.";
+          valid = false;
+        }
+
+        // Validasi NIK
+        if (nik === "") {
+          document.getElementById("errorNIK").innerText = "NIK wajib diisi.";
+          valid = false;
+        } else if (!/^[0-9]{16}$/.test(nik)) {
+          document.getElementById("errorNIK").innerText =
+            "NIK harus 16 digit angka.";
+          valid = false;
+        }
+
+        // Validasi Telp
+        if (telp === "") {
+          document.getElementById("errorTelp").innerText =
+            "No Telepone wajib diisi.";
+          valid = false;
+        } else if (!/^08[0-9]{8,11}$/.test(telp)) {
+          document.getElementById("errorTelp").innerText =
+            "No Telepone harus dimulai dengan 08 dan terdiri dari 10-13 digit angka.";
+          valid = false;
+        }
+
+        // Validasi Email
+        if (email === "") {
+          document.getElementById("errorEmail").innerText =
+            "Email wajib diisi.";
+          valid = false;
+        } else if (!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email)) {
+          document.getElementById("errorEmail").innerText =
+            "Format Email tidak valid.";
+          valid = false;
+        }
+
+        return valid; // jika false, form tidak submit
+      }
+
+      // ======================================================
+      // 🔹 SIMPAN OTOMATIS SEMUA INPUT KE LOCALSTORAGE
+      // ======================================================
+
+      // Isi ulang dari localStorage saat halaman dimuat
+      window.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+        if (!form) return;
+
+        Array.from(form.elements).forEach((el) => {
+          if (el.name && localStorage.getItem(el.name)) {
+            if (el.type === "radio") {
+              if (localStorage.getItem(el.name) === el.value) {
+                el.checked = true;
+              }
+            } else {
+              el.value = localStorage.getItem(el.name);
+            }
+          }
+        });
+      });
+
+      // Simpan otomatis setiap kali input berubah
+      document.addEventListener("input", (e) => {
+        if (e.target.name) {
+          if (e.target.type === "radio") {
+            if (e.target.checked) {
+              localStorage.setItem(e.target.name, e.target.value);
+            }
+          } else {
+            localStorage.setItem(e.target.name, e.target.value);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

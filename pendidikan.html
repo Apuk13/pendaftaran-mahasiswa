@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Riwayat Pendidikan</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .form-wrapper {
+        background: linear-gradient(to bottom right, #eaf6ff, #f3fdf5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 650px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #0a3d5c;
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #333;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 95%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 16px;
+        transition: border 0.3s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #214a79;
+        box-shadow: 0 0 5px rgba(34, 114, 242, 0.4);
+      }
+
+      input[type="radio"] {
+        width: auto;
+        margin-right: 5px;
+      }
+
+      .error {
+        color: #d32f2f;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      button {
+        background-color: #1153d8;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        float: right;
+        transition: background 0.3s, transform 0.2s;
+      }
+
+      button:hover {
+        background-color: #0d3da1;
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="form-wrapper">
+      <!-- Tidak ada tombol submit di sini karena dikontrol dari index.html -->
+      <form action="simpan.php" method="post" onsubmit="return validateForm();">
+        <input type="hidden" name="form_type" value="pendidikan" />
+        <h2>Riwayat Pendidikan</h2>
+        <label for="sekolah">Nama Sekolah Asal (SMA/SMK/MA):</label>
+        <input type="text" id="sekolah" name="sekolah" />
+        <div class="error" id="errorSekolah"></div>
+
+        <label for="jurusan_sekolah">Jurusan di Sekolah Asal:</label>
+        <input type="text" id="jurusan_sekolah" name="jurusan_sekolah" />
+        <div class="error" id="errorJurusan"></div>
+
+        <label for="tahun_lulus">Tahun Lulus:</label>
+        <input
+          type="number"
+          id="tahun_lulus"
+          name="tahun_lulus"
+          min="1900"
+          max="2099"
+        />
+        <div class="error" id="errorTahun"></div>
+
+        <label for="ijazah">Nomor Ijazah / SKHU:</label>
+        <input type="text" id="ijazah" name="ijazah" />
+        <div class="error" id="errorIjazah"></div>
+
+        <label for="nisn">NISN:</label>
+        <input type="text" id="nisn" name="nisn" maxlength="10" />
+        <div class="error" id="errorNISN"></div>
+
+        <label for="nilai_rata">Nilai Rata-rata Rapor/Ujian:</label>
+        <input
+          type="number"
+          id="nilai_rata"
+          name="nilai_rata"
+          step="0.01"
+          min="0"
+          max="100"
+        />
+        <div class="error" id="errorNilai"></div>
+
+        <label for="alamat_sekolah">Alamat Sekolah Asal:</label>
+        <textarea id="alamat_sekolah" name="alamat_sekolah" rows="3"></textarea>
+        <div class="error" id="errorAlamatSekolah"></div>
+      </form>
+    </div>
+    <script>
+      function validateForm() {
+        const sekolah = document.getElementById("sekolah").value.trim();
+        const jurusan = document.getElementById("jurusan_sekolah").value.trim();
+        const tahun = document.getElementById("tahun_lulus").value.trim();
+        const ijazah = document.getElementById("ijazah").value.trim();
+        const nisn = document.getElementById("nisn").value.trim();
+        const nilai = document.getElementById("nilai_rata").value.trim();
+        const alamat = document.getElementById("alamat_sekolah").value.trim();
+
+        let valid = true;
+
+        // Reset pesan error
+        const errors = [
+          "errorSekolah",
+          "errorJurusan",
+          "errorTahun",
+          "errorIjazah",
+          "errorNISN",
+          "errorNilai",
+          "errorAlamatSekolah",
+        ];
+        errors.forEach((id) => (document.getElementById(id).innerText = ""));
+
+        if (sekolah === "") {
+          document.getElementById("errorSekolah").innerText =
+            "Nama sekolah wajib diisi.";
+          valid = false;
+        }
+        if (jurusan === "") {
+          document.getElementById("errorJurusan").innerText =
+            "Jurusan wajib diisi.";
+          valid = false;
+        }
+        if (tahun === "") {
+          document.getElementById("errorTahun").innerText =
+            "Tahun lulus wajib diisi.";
+          valid = false;
+        } else if (tahun < 1900 || tahun > 2099) {
+          document.getElementById("errorTahun").innerText =
+            "Tahun lulus tidak valid.";
+          valid = false;
+        }
+        if (ijazah === "") {
+          document.getElementById("errorIjazah").innerText =
+            "Nomor Ijazah wajib diisi.";
+          valid = false;
+        }
+        if (nisn === "") {
+          document.getElementById("errorNISN").innerText = "NISN wajib diisi.";
+          valid = false;
+        } else if (!/^[0-9]{10}$/.test(nisn)) {
+          document.getElementById("errorNISN").innerText =
+            "NISN harus 10 digit angka.";
+          valid = false;
+        }
+        if (nilai === "") {
+          document.getElementById("errorNilai").innerText =
+            "Nilai rata-rata wajib diisi.";
+          valid = false;
+        } else if (nilai < 0 || nilai > 100) {
+          document.getElementById("errorNilai").innerText =
+            "Nilai rata-rata harus 0-100.";
+          valid = false;
+        }
+        if (alamat === "") {
+          document.getElementById("errorAlamatSekolah").innerText =
+            "Alamat sekolah wajib diisi.";
+          valid = false;
+        }
+
+        return valid;
+      }
+      // ======================================================
+      // 🔹 SIMPAN OTOMATIS SEMUA INPUT KE LOCALSTORAGE
+      // ======================================================
+
+      // Isi ulang dari localStorage saat halaman dimuat
+      window.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+        if (!form) return;
+
+        Array.from(form.elements).forEach((el) => {
+          if (el.name && localStorage.getItem(el.name)) {
+            if (el.type === "radio") {
+              if (localStorage.getItem(el.name) === el.value) {
+                el.checked = true;
+              }
+            } else {
+              el.value = localStorage.getItem(el.name);
+            }
+          }
+        });
+      });
+
+      // Simpan otomatis setiap kali input berubah
+      document.addEventListener("input", (e) => {
+        if (e.target.name) {
+          if (e.target.type === "radio") {
+            if (e.target.checked) {
+              localStorage.setItem(e.target.name, e.target.value);
+            }
+          } else {
+            localStorage.setItem(e.target.name, e.target.value);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

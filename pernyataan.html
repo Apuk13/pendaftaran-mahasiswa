@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pernyataan Kebenaran Data</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #ffffff;
+        margin: 0;
+        padding: 40px 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      fieldset {
+        width: 600px;
+        padding: 30px 40px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        background-color: #ffffff;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        color: #0a3d5c;
+        margin-bottom: 25px;
+      }
+
+      p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #333;
+        text-align: justify;
+      }
+
+      label {
+        display: flex;
+        align-items: center;
+        margin-top: 20px;
+        font-size: 15px;
+        color: #222;
+      }
+
+      input[type="checkbox"] {
+        margin-right: 10px;
+        transform: scale(1.2);
+        cursor: pointer;
+      }
+
+      .error {
+        color: #d32f2f;
+        font-size: 13px;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 650px) {
+        fieldset {
+          width: 90%;
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <fieldset>
+      <h2>Pernyataan Kebenaran Data</h2>
+
+      <form action="simpan.php" method="post" onsubmit="return validateForm();">
+        <input type="hidden" name="form_type" value="pernyataan" />
+
+        <p>
+          Dengan ini saya menyatakan bahwa seluruh data yang saya isi pada
+          formulir pendaftaran mahasiswa baru adalah
+          <b>benar, lengkap, dan dapat dipertanggungjawabkan</b>. Apabila di
+          kemudian hari ditemukan ketidaksesuaian data, saya bersedia menerima
+          segala konsekuensi sesuai dengan ketentuan yang berlaku di
+          Universitas.
+        </p>
+
+        <label for="setuju">
+          <input type="checkbox" id="setuju" name="setuju" />
+          Saya menyetujui pernyataan di atas dan siap melanjutkan proses
+          pendaftaran.
+        </label>
+        <div class="error" id="errorSetuju"></div>
+      </form>
+    </fieldset>
+
+    <script>
+      function validateForm() {
+        const setuju = document.getElementById("setuju").checked;
+        document.getElementById("errorSetuju").innerText = "";
+
+        if (!setuju) {
+          document.getElementById("errorSetuju").innerText =
+            "Anda harus menyetujui pernyataan sebelum melanjutkan.";
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </body>
+</html>

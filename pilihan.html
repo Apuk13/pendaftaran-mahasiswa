@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Program Studi yang Dipilih</title>
+    <style>
+      body {
+        font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f7faff, #eef3f9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .form-wrapper {
+        background: linear-gradient(to bottom right, #eaf6ff, #f3fdf5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 650px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #0d47a1;
+        margin-bottom: 30px;
+        font-size: 1.6rem;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        font-weight: 500;
+        color: #1f2937;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+      }
+
+      .optional {
+        font-size: 13px;
+        font-style: italic;
+        color: #6b7280;
+      }
+
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background-color: #f9fafb;
+        font-size: 0.95rem;
+        color: #111827;
+        transition: all 0.2s ease-in-out;
+      }
+
+      select:focus {
+        border-color: #0d47a1;
+        background-color: #fff;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.15);
+      }
+
+      .error {
+        color: #d32f2f;
+        font-size: 13px;
+        margin-top: 5px;
+      }
+
+      .btn-container {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      .btn {
+        background: linear-gradient(90deg, #0d47a1, #1976d2);
+        color: #fff;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(13, 71, 161, 0.35);
+      }
+
+      @media (max-width: 650px) {
+        fieldset {
+          width: 90%;
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <form action="simpan.php" method="post" onsubmit="return validateForm()">
+        <input type="hidden" name="form_type" value="pilihan" />
+
+        <h2>Program Studi yang Dipilih</h2>
+
+        <div class="form-group">
+          <label for="prodi1">Pilihan Program Studi 1:</label>
+          <select id="prodi1" name="prodi1">
+            <option value="">-- Pilih Program Studi --</option>
+            <option value="ti">Teknik Informatika</option>
+            <option value="si">Sistem Informasi</option>
+            <option value="manajemen">Manajemen</option>
+            <option value="akuntansi">Akuntansi</option>
+            <option value="hukum">Hukum</option>
+            <option value="kedokteran">Kedokteran</option>
+          </select>
+          <div class="error" id="errorProdi1"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodi2">
+            Pilihan Program Studi 2 <span class="optional">(opsional)</span>:
+          </label>
+          <select id="prodi2" name="prodi2">
+            <option value="">-- Pilih Program Studi --</option>
+            <option value="ti">Teknik Informatika</option>
+            <option value="si">Sistem Informasi</option>
+            <option value="manajemen">Manajemen</option>
+            <option value="akuntansi">Akuntansi</option>
+            <option value="hukum">Hukum</option>
+            <option value="kedokteran">Kedokteran</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="jalur">Jalur Masuk:</label>
+          <select id="jalur" name="jalur">
+            <option value="">-- Pilih Jalur Masuk --</option>
+            <option value="snbp">SNBP</option>
+            <option value="snbt">SNBT</option>
+            <option value="mandiri">Mandiri</option>
+            <option value="beasiswa">Beasiswa</option>
+          </select>
+          <div class="error" id="errorJalur"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="jenis_kelas">Jenis Kelas / Jalur Perkuliahan:</label>
+          <select id="jenis_kelas" name="jenis_kelas">
+            <option value="">-- Pilih Jenis Kelas --</option>
+            <option value="reguler">Reguler (Pagi)</option>
+            <option value="sore">Karyawan (Sore/Malam)</option>
+            <option value="online">Online / Hybrid</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status_daftar">Status Pendaftaran:</label>
+          <select id="status_daftar" name="status_daftar">
+            <option value="">-- Pilih Status --</option>
+            <option value="baru">Baru (Fresh Graduate)</option>
+            <option value="pindahan">Pindahan (Transfer)</option>
+            <option value="alihjenjang">Alih Jenjang</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="beasiswa">Jenis Beasiswa (jika jalur beasiswa):</label>
+          <select id="beasiswa" name="beasiswa">
+            <option value="">-- Pilih Beasiswa --</option>
+            <option value="kipk">KIP-K / Bidikmisi</option>
+            <option value="prestasi">Beasiswa Prestasi</option>
+            <option value="mitra">Beasiswa Mitra / Perusahaan</option>
+            <option value="kampus">Beasiswa Internal Kampus</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <script>
+      function validateForm() {
+        let valid = true;
+        document.getElementById("errorProdi1").innerText = "";
+        document.getElementById("errorJalur").innerText = "";
+
+        const prodi1 = document.getElementById("prodi1").value;
+        const jalur = document.getElementById("jalur").value;
+
+        if (!prodi1) {
+          document.getElementById("errorProdi1").innerText =
+            "Pilihan Program Studi 1 wajib dipilih.";
+          valid = false;
+        }
+        if (!jalur) {
+          document.getElementById("errorJalur").innerText =
+            "Jalur Masuk wajib dipilih.";
+          valid = false;
+        }
+
+        return valid;
+      }
+      // ======================================================
+      // 🔹 SIMPAN OTOMATIS SEMUA INPUT KE LOCALSTORAGE
+      // ======================================================
+
+      // Isi ulang dari localStorage saat halaman dimuat
+      window.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+        if (!form) return;
+
+        Array.from(form.elements).forEach((el) => {
+          if (el.name && localStorage.getItem(el.name)) {
+            if (el.type === "radio") {
+              if (localStorage.getItem(el.name) === el.value) {
+                el.checked = true;
+              }
+            } else {
+              el.value = localStorage.getItem(el.name);
+            }
+          }
+        });
+      });
+
+      // Simpan otomatis setiap kali input berubah
+      document.addEventListener("input", (e) => {
+        if (e.target.name) {
+          if (e.target.type === "radio") {
+            if (e.target.checked) {
+              localStorage.setItem(e.target.name, e.target.value);
+            }
+          } else {
+            localStorage.setItem(e.target.name, e.target.value);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

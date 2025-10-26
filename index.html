@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Pendaftaran</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        background: #f9f9f9;
+      }
+
+      .dashboard {
+        max-width: 900px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #0a3d5c;
+        font-size: 1.8rem;
+      }
+
+      /* Step Notes */
+      .steps {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        list-style: none;
+        padding: 0;
+      }
+
+      .steps li {
+        position: relative;
+        flex: 1;
+        text-align: center;
+        padding: 10px 5px;
+        background: #e0f2f1;
+        border-radius: 8px 8px 0 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: #555;
+        margin: 0 3px;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      .steps li.active {
+        background: #1153d8;
+        color: #fff;
+        font-weight: bold;
+      }
+
+      iframe {
+        width: 100%;
+        height: 500px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      /* Tombol navigasi */
+      .btn-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      .btn {
+        background: #4083ba;
+        color: #fffcfc;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 15px;
+      }
+
+      .btn:hover {
+        background: #1a597e;
+      }
+
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <h1>Halaman Pendaftaran</h1>
+
+      <ul class="steps" id="stepList">
+        <li class="active" id="step-0">Biodata</li>
+        <li id="step-1">Data Keluarga</li>
+        <li id="step-2">Pendidikan</li>
+        <li id="step-3">Dokumen</li>
+        <li id="step-4">Pilihan</li>
+        <li id="step-5">Pernyataan</li>
+      </ul>
+
+      <iframe id="formFrame" src="data-diri.html"></iframe>
+
+      <div class="btn-container">
+        <button class="btn" id="prevBtn" onclick="prevStep()" disabled>
+          Kembali
+        </button>
+        <button class="btn" id="nextBtn" onclick="validateStep()">
+          Selanjutnya
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const steps = [
+        "data-diri.html",
+        "data-keluarga.html",
+        "pendidikan.html",
+        "dokumen.html",
+        "pilihan.html",
+        "pernyataan.html",
+      ];
+
+      let currentStep = 0;
+
+      function updateStep() {
+        const iframe = document.getElementById("formFrame");
+        iframe.src = steps[currentStep];
+
+        // Update tombol
+        document.getElementById("prevBtn").disabled = currentStep === 0;
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.textContent =
+          currentStep === steps.length - 1
+            ? "Kirim Pendaftaran"
+            : "Selanjutnya";
+
+        // Update step aktif
+        const stepItems = document.querySelectorAll(".steps li");
+        stepItems.forEach((item, index) => {
+          item.classList.toggle("active", index === currentStep);
+        });
+      }
+
+      function validateStep() {
+        const iframe = document.getElementById("formFrame");
+        const iframeWindow = iframe.contentWindow;
+
+        console.log("=== DEBUG: validateStep dipanggil ===");
+        console.log("Current step:", currentStep);
+
+        // Tunggu sedikit supaya iframe sempat load
+        setTimeout(() => {
+          if (!iframeWindow) {
+            console.error("Gagal akses iframe.contentWindow");
+            return;
+          }
+
+          // Cek apakah fungsi validateForm ada di dalam iframe
+          if (typeof iframeWindow.validateForm === "function") {
+            console.log("Fungsi validateForm() ditemukan di iframe.");
+
+            const isValid = iframeWindow.validateForm();
+            console.log("Hasil validasi:", isValid);
+
+            if (isValid) {
+              const iframeDoc = iframe.contentDocument || iframeWindow.document;
+              const form = iframeDoc.querySelector("form");
+
+              if (form) {
+                console.log("Form ditemukan, mengirim ke simpan.php...");
+                form.submit();
+              } else {
+                console.error("Form tidak ditemukan di dalam iframe!");
+              }
+            } else {
+              console.warn("Form belum valid, mohon isi semua field.");
+            }
+          } else {
+            console.error(
+              "Fungsi validateForm() tidak ditemukan di halaman iframe!"
+            );
+            const iframeDoc = iframe.contentDocument || iframeWindow.document;
+            const form = iframeDoc.querySelector("form");
+            if (form) {
+              console.log("Mengirim form langsung tanpa validasi...");
+              form.submit();
+            } else {
+              console.error("Tidak ada form di halaman iframe!");
+            }
+          }
+        }, 400); // delay 400ms biar iframe sempat siap
+      }
+
+      function nextStep() {
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          updateStep();
+        }
+      }
+
+      function prevStep() {
+        if (currentStep > 0) {
+          currentStep--;
+          updateStep();
+        }
+      }
+
+      function submitFinalForm() {
+        const iframe = document.getElementById("formFrame");
+        const iframeDoc =
+          iframe.contentDocument || iframe.contentWindow.document;
+        const form = iframeDoc.querySelector("form");
+
+        if (form) {
+          const confirmSubmit = confirm(
+            "Apakah Anda sudah yakin semua data yang Anda isi sudah benar?\nKlik OK untuk mengirim atau Cancel untuk memeriksa kembali."
+          );
+          if (confirmSubmit) {
+            form.submit();
+          } else {
+            alert("Silakan periksa kembali data Anda sebelum mengirimkan.");
+          }
+        } else {
+          window.location.href = "pernyataan.html";
+        }
+      }
+
+      updateStep();
+      localStorage.clear();
+    </script>
+  </body>
+</html>

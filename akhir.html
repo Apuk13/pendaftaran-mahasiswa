@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Berhasil</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to bottom right, #eaf6ff, #f3fdf5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .success-box {
+        background: #ffffff;
+        padding: 40px 50px;
+        border-radius: 16px;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 500px;
+        animation: fadeIn 0.8s ease;
+      }
+
+      .success-box h1 {
+        color: #0a3d5c;
+        margin-bottom: 15px;
+      }
+
+      .success-box p {
+        color: #444;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .icon {
+        font-size: 60px;
+        color: #1e88e5;
+        margin-bottom: 10px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="success-box">
+      <div class="icon">🎉</div>
+      <h1>Pendaftaran Berhasil!</h1>
+      <p>
+        Terima kasih telah melakukan pendaftaran.<br />
+        Silakan tunggu pengumuman selanjutnya melalui email atau laman resmi
+        universitas.
+      </p>
+      <!--<a href="index.html" class="btn-home">Kembali ke Beranda</a>-->
+    </div>
+  </body>
+</html>

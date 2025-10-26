@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dokumen yang Dilampirkan</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      /*fieldset {
+        width: 600px;
+        padding: 25px 35px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        background-color: #ffffff;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+      }*/
+
+      h2 {
+        text-align: center;
+        color: #0a3d5c;
+        margin-bottom: 25px;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 6px;
+      }
+
+      .form-wrapper {
+        background: linear-gradient(to bottom right, #eaf6ff, #f3fdf5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 650px;
+      }
+
+      .optional {
+        font-size: 13px;
+        font-style: italic;
+        color: #777;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .form-group input[type="file"] {
+        display: block;
+        width: 95%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fafafa;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .form-group input[type="file"]:hover {
+        background: #eef2f7;
+      }
+
+      .btn {
+        background-color: #2e7d32;
+        color: #fff;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background-color: #1b5e20;
+        transform: scale(1.05);
+      }
+
+      .btn-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+      }
+
+      .error {
+        color: #d32f2f;
+        font-size: 13px;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <form
+        action="simpan.php"
+        method="post"
+        enctype="multipart/form-data"
+        onsubmit="return validateForm()"
+      >
+        <input type="hidden" name="form_type" value="dokumen" />
+
+        <h2>Dokumen yang Dilampirkan</h2>
+
+        <div class="form-group">
+          <label for="foto">Pas Foto Terbaru</label>
+          <span class="optional"
+            >(3x4, latar merah/biru, max 1MB, .jpg/.png)</span
+          >
+          <input type="file" id="foto" name="foto" />
+          <div class="error" id="errorFoto"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="ktp">Fotokopi/Scan KTP atau Identitas Lain</label>
+          <span class="optional">(.pdf/.jpg/.png)</span>
+          <input type="file" id="ktp" name="ktp" />
+          <div class="error" id="errorKTP"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="kk">Fotokopi/Scan Kartu Keluarga</label>
+          <span class="optional">(.pdf/.jpg/.png)</span>
+          <input type="file" id="kk" name="kk" />
+          <div class="error" id="errorKK"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="rapor">Rapor SMA/SMK/MA</label>
+          <span class="optional">(semester 1–6, .pdf, max 5MB)</span>
+          <input type="file" id="rapor" name="rapor" />
+          <div class="error" id="errorRapor"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="ijazah">Ijazah atau Surat Keterangan Lulus</label>
+          <span class="optional">(.pdf/.jpg/.png)</span>
+          <input type="file" id="ijazah" name="ijazah" />
+          <div class="error" id="errorIjazah"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="sertifikat">Sertifikat Prestasi</label>
+          <span class="optional">(opsional, .pdf/.jpg/.png)</span>
+          <input type="file" id="sertifikat" name="sertifikat" />
+          <div class="error" id="errorSertifikat"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="portofolio">Portofolio</label>
+          <span class="optional"
+            >(jurusan seni/desain, .pdf/.jpg/.png/.zip)</span
+          >
+          <input type="file" id="portofolio" name="portofolio" />
+          <div class="error" id="errorPortofolio"></div>
+        </div>
+
+        <div class="btn-container"></div>
+      </form>
+    </div>
+    <script>
+      function validateForm() {
+        let valid = true;
+
+        // Ambil semua input file
+        const foto = document.getElementById("foto");
+        const ktp = document.getElementById("ktp");
+        const kk = document.getElementById("kk");
+        const rapor = document.getElementById("rapor");
+        const ijazah = document.getElementById("ijazah");
+
+        // Reset error sebelumnya
+        document.querySelectorAll(".error").forEach((e) => (e.innerText = ""));
+
+        // Fungsi tampil error
+        function showError(inputId, msg) {
+          document.getElementById(inputId).innerText = msg;
+          valid = false;
+        }
+
+        if (!foto.files.length)
+          showError("errorFoto", "Pas Foto wajib diunggah.");
+        if (!ktp.files.length) showError("errorKTP", "KTP wajib diunggah.");
+        if (!kk.files.length)
+          showError("errorKK", "Kartu Keluarga wajib diunggah.");
+        if (!rapor.files.length)
+          showError("errorRapor", "Rapor wajib diunggah.");
+        if (!ijazah.files.length)
+          showError("errorIjazah", "Ijazah/Surat Keterangan wajib diunggah.");
+
+        return valid;
+      }
+    </script>
+  </body>
+</html>
